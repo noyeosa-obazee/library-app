@@ -9,16 +9,18 @@ const addBookButton = document.querySelector('.add-book-btn');
 const modalBtn = document.querySelector('.show-form-btn')
 const closeModalBtn = document.querySelector('.close-modal-btn')
 
-function Book(title, author, pages, read) {
+class Book {
+    #id = crypto.randomUUID();
+    constructor(title, author, pages, read) {
     this.title = title;
     this.author = author;
     this.pages = pages;
     this.read = read;
-    this.info = function () {
+    this.id = `gene${this.#id}rated`;
+    }
+    info = function () {
         return `${this.title} by ${this.author}, ${this.pages} pages, ${this.read ? 'Read' : 'Unread'}`;
     }
-    const id = crypto.randomUUID();
-    this.id = `gene${id}rated`;
 };
 
 modalBtn.addEventListener('click', function() {

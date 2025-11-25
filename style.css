@@ -126,3 +126,9 @@ input:focus {
 .hidden {
     display: none;
 }
+
+.error {
+    color: #dc2626;
+    font-size: 0.8em;
+    font-weight: bold;
+}

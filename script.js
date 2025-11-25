@@ -8,6 +8,7 @@ const bookHasBeenRead = document.querySelector('#yes');
 const addBookButton = document.querySelector('.add-book-btn');
 const modalBtn = document.querySelector('.show-form-btn')
 const closeModalBtn = document.querySelector('.close-modal-btn')
+const error = document.querySelector('.error')
 
 class Book {
     #id = crypto.randomUUID();
@@ -40,9 +41,30 @@ function addBookToLibrary(title, author, pages, read) {
 
 form.addEventListener('submit', function (e) {
     e.preventDefault()
+    if (bookTitle.validity.valid && bookAuthor.validity.valid && noOfPages.validity.valid && !noOfPages.validity.rangeUnderFlow) { 
     addBookToLibrary(bookTitle.value, bookAuthor.value, noOfPages.value, bookHasBeenRead.checked ? true : false)
     form.classList.add('hidden')
     e.target.reset()
+    error.textContent = ''
+    }
+
+    else {
+        if (bookTitle.validity.valueMissing) {
+            error.textContent = 'Enter book title'
+        }
+
+        else if (bookAuthor.validity.valueMissing) {
+            error.textContent = 'Enter name of author'
+        }
+
+        else if (noOfPages.validity.valueMissing) {
+            error.textContent = 'Enter a valid number of pages'
+        }
+
+        else if (noOfPages.value < 1) {
+            error.textContent = 'Number of pages cannot be zero'
+        }
+    }
 })
 
 

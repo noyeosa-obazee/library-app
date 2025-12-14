@@ -1,46 +1,82 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+  <head>
     <script src="script.js" defer></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Elms+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>My Library</title>
-</head>
-<body>
-    <h1>My Library</h1>
-    <div><button class="show-form-btn">Add New Book</button></div>
-    <div class="books-container"></div>
-    
-    <form action="" method="" class="hidden" novalidate>
-        <div>
-        <label for="title">Book title:* </label>
-        <input name="title" id="title" required>
-        </div>
-        <div>
-         <label for="author">Author:* </label>
-        <input name="author" required id="author">
-        </div>
-        <div>
-         <label for="pages">Number of pages(optional): </label>
-        <input type="number" name="pages" id="pages" min="1" required>
-        </div>
-        <div>
-         <label for="read-book">Have you read this book? 
-            <input type="radio" name="read-book" id="yes" value="Yes"><label for="yes">Yes</label>
-            <input type="radio" name="read-book" id="no" value="No" checked><label for="no">No</label>
-         </label>
-        </div>
-         <span class="error"></span>
-        <div>
-        <button class="add-book-btn">Add</button>
-        <button type="button" class="close-modal-btn">Close</button>
-        </div>
-       
-    </form>
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>My Library</h1>
+      <div><button class="show-form-btn">+ Add New Book</button></div>
+    </header>
 
-</body>
+    <div class="books-container"></div>
+
+    <div class="modal-overlay hidden">
+      <form action="" method="" class="library-form" novalidate>
+        <h2>Add Book Details</h2>
+        <div class="input-group">
+          <label for="title">Book title</label>
+          <input
+            name="title"
+            id="title"
+            required
+            placeholder="e.g. The Great Gatsby"
+          />
+        </div>
+
+        <div class="input-group">
+          <label for="author">Author</label>
+          <input
+            name="author"
+            required
+            id="author"
+            placeholder="e.g. F. Scott Fitzgerald"
+          />
+        </div>
+
+        <div class="input-group">
+          <label for="pages">Number of pages</label>
+          <input
+            type="number"
+            name="pages"
+            id="pages"
+            min="1"
+            required
+            placeholder="e.g. 218"
+          />
+        </div>
+
+        <div class="radio-group">
+          <label class="radio-label">Have you read this book?</label>
+          <div class="radio-options">
+            <label for="yes" class="radio-btn">
+              <input type="radio" name="read-book" id="yes" value="Yes" />
+              <span>Yes</span>
+            </label>
+            <label for="no" class="radio-btn">
+              <input type="radio" name="read-book" id="no" value="No" checked />
+              <span>No</span>
+            </label>
+          </div>
+        </div>
+
+        <span class="error"></span>
+
+        <div class="form-actions">
+          <button type="button" class="close-modal-btn">Cancel</button>
+          <button class="add-book-btn">Add Book</button>
+        </div>
+      </form>
+    </div>
+  </body>
 </html>
